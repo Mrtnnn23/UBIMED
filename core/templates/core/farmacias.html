@@ -1,0 +1,164 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Sucursales{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="pagehead">
+    <div class="container">
+
+        <div class="eyebrow">
+            RED DE FARMACIAS
+        </div>
+
+        <h1>Farmacias y sucursales</h1>
+
+        <p>
+            Información organizada por cadena y punto de atención.
+        </p>
+
+    </div>
+</div>
+
+
+<!-- CONTENIDO PRINCIPAL -->
+<section class="container section">
+
+    <div class="demo-warning">
+        <strong>Atención:</strong>
+        Las sucursales iniciales son ficticias.
+        Agrega direcciones y coordenadas verificadas
+        desde el administrador.
+    </div>
+
+
+    <!-- LISTADO DE FARMACIAS -->
+    {% include 'core/punto_partida.html' %}
+
+    <div class="branches">
+
+        {% for farmacia in farmacias %}
+
+            <!-- TARJETA DE FARMACIA -->
+            <article class="branch-card">
+
+                <h2>{{ farmacia.nombre }}</h2>
+
+                <!-- LISTADO DE SUCURSALES -->
+                <div class="lista-sucursales">
+
+                    {% for suc in farmacia.sucursales.all %}
+
+                        <div
+                            class="branch"
+                            {% if forloop.counter > 3 %}
+                                hidden
+                            {% endif %}
+                        >
+
+                            <b>{{ suc.nombre }}</b>
+
+                            <p>
+                                {{ suc.direccion }} · {{ suc.comuna }}
+                            </p>
+
+                            {% if suc.latitud and suc.longitud %}
+
+                                <a
+                                    data-directions
+                                    href="https://www.google.com/maps/dir/?api=1&amp;destination={{ suc.nombre|urlencode }}%2C%20{{ suc.direccion|urlencode }}%2C%20{{ suc.comuna|urlencode }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Cómo llegar con Google Maps ↗
+                                </a>
+
+                            {% else %}
+
+                                <small>Coordenadas pendientes</small>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>Sin sucursales registradas.</p>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- BOTÓN PARA MOSTRAR MÁS SUCURSALES -->
+                {% if farmacia.sucursales.count > 3 %}
+
+                    <button
+                        type="button"
+                        class="btn-outline boton-sucursales"
+                        aria-expanded="false"
+                        onclick="alternarSucursales(this)"
+                    >
+                        Mostrar más sucursales
+                        ({{ farmacia.sucursales.count|add:'-3' }})
+                        ↓
+                    </button>
+
+                {% endif %}
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FUNCIONALIDAD MOSTRAR MÁS / MOSTRAR MENOS -->
+<script>
+
+    function alternarSucursales(boton) {
+
+        const tarjeta = boton.closest(".branch-card");
+
+        const sucursales = tarjeta.querySelectorAll(
+            ".lista-sucursales .branch"
+        );
+
+        const estaExpandido = boton.getAttribute(
+            "aria-expanded"
+        ) === "true";
+
+        sucursales.forEach(function(sucursal, indice) {
+
+            if (indice >= 3) {
+                sucursal.hidden = estaExpandido;
+            }
+
+        });
+
+        if (estaExpandido) {
+
+            boton.textContent =
+                "Mostrar más sucursales (" +
+                (sucursales.length - 3) +
+                ") ↓";
+
+            boton.setAttribute("aria-expanded", "false");
+
+        } else {
+
+            boton.textContent = "Mostrar menos sucursales ↑";
+
+            boton.setAttribute("aria-expanded", "true");
+
+        }
+
+    }
+
+</script>
+
+{% endblock %}

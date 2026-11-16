@@ -1,0 +1,395 @@
+
+{% extends 'core/base.html' %}
+{% load l10n %}
+
+{% block title %}Medicamentos{% endblock %}
+
+{% block content %}
+
+<div class="pagehead">
+    <div class="container">
+        <div class="eyebrow">CATÁLOGO DE MEDICAMENTOS</div>
+        <h1>Compara precios y disponibilidad</h1>
+        <p>Busca por marca o principio activo y compara las alternativas por sucursal. Imágenes referenciales.</p>
+    </div>
+</div>
+
+<div class="container section">
+
+    <div class="demo-warning">
+        {% if catalogo_simulado %}
+        <strong>Prototipo académico · Precios y stock simulados.</strong>
+        Los valores y la disponibilidad son de demostración.
+        {% else %}
+        <strong>Precios de referencia.</strong>
+        Los precios web pueden variar en la sucursal. Confirma el precio y stock antes de ir.
+        {% endif %}
+    </div>
+
+    <!-- FILTROS -->
+    <form class="filters" method="get" id="formFiltros">
+        {% if catalogo_simulado %}
+        <input type="hidden" id="datos" name="datos" value="demo">
+        {% else %}
+        <div class="field">
+            <label for="datos">Catálogo</label>
+            <select id="datos" name="datos">
+                <option value="real" {% if datos == 'real' %}selected{% endif %}>Productos</option>
+                <option value="demo" {% if datos == 'demo' %}selected{% endif %}>Demostración</option>
+                <option value="todos" {% if datos == 'todos' %}selected{% endif %}>Todos</option>
+            </select>
+        </div>
+
+        {% endif %}
+        <div class="field wide">
+            <label for="q">Medicamento o principio activo</label>
+            <input
+                id="q"
+                name="q"
+                value="{{ q }}"
+                placeholder="Ej. Alexia o fexofenadina"
+            >
+        </div>
+
+        <div class="field">
+            <label for="farmacia">Farmacia</label>
+
+            <select id="farmacia" name="farmacia">
+                <option value="">Todas las farmacias</option>
+
+                {% for f in farmacias %}
+                <option value="{{ f.id }}"
+                    {% if farmacia_sel == f.id|stringformat:'s' %}selected{% endif %}>
+                    {{ f.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="orden">Ordenar</label>
+
+            <select id="orden" name="orden">
+                <option value="precio"
+                    {% if orden == 'precio' %}selected{% endif %}>
+                    Menor precio
+                </option>
+
+                <option value="precio_desc"
+                    {% if orden == 'precio_desc' %}selected{% endif %}>
+                    Mayor precio
+                </option>
+
+                <option value="nombre"
+                    {% if orden == 'nombre' %}selected{% endif %}>
+                    Nombre A-Z
+                </option>
+
+                <option value="distancia"
+                    {% if orden == 'distancia' %}selected{% endif %}>
+                    Más cercanas a mí
+                </option>
+            </select>
+        </div>
+
+        <label class="check">
+            <input
+                type="checkbox"
+                name="stock"
+                value="1"
+                {% if stock %}checked{% endif %}
+            >
+            Solo con stock por sucursal
+        </label>
+
+        <input
+            type="hidden"
+            id="lat"
+            name="lat"
+            value="{{ latitudUsuario|default_if_none:''|unlocalize }}"
+        >
+
+        <input
+            type="hidden"
+            id="lon"
+            name="lon"
+            value="{{ longitudUsuario|default_if_none:''|unlocalize }}"
+        >
+
+        <button class="btn" type="submit">
+            Aplicar filtros
+        </button>
+    </form>
+
+    <!-- BOTÓN DE UBICACIÓN -->
+    <div class="location-tools" style="margin: 20px 0;">
+        <button
+            type="button"
+            class="btn"
+            id="buscarCercanas"
+        >
+             Buscar farmacias cerca de mí
+        </button>
+
+        <p id="mensajeUbicacion" role="status"></p>
+        <p class="disclaimer">Usa tu ubicación para ordenar las sucursales por cercanía,
+            aunque sean de la misma cadena.{% if not catalogo_simulado %} Su stock debe confirmarse.{% endif %}</p>
+    </div>
+
+    <!-- RESULTADOS -->
+    {% include 'core/punto_partida.html' %}
+
+    <div class="results-header">
+        <h2>
+            Resultados
+            <span>({{ medicamentos|length }})</span>
+        </h2>
+    </div>
+
+    <div class="catalog">
+
+        {% for med in medicamentos %}
+
+        <article class="medicine">
+
+            <div class="medicine-header">
+
+                {% with imagen_medicamento=med.url_imagen %}
+                {% if imagen_medicamento %}
+                <img
+                    class="medicine-photo"
+                    src="{{ imagen_medicamento }}"
+                    alt="Imagen referencial de {{ med.nombre_con_principio_activo }}"
+                    loading="lazy"
+                >
+                {% else %}
+                <div class="medicine-symbol">Rx</div>
+                {% endif %}
+                {% endwith %}
+
+                <div class="medicine-info">
+                    <div class="medicine-category">{% if med.es_demo and not catalogo_simulado %}DEMOSTRACIÓN · DATOS SIMULADOS{% else %}MEDICAMENTO{% endif %}</div>
+
+                    <h3>{{ med.nombre_con_principio_activo }}</h3>
+
+                    <p>
+                        {{ med.concentracion }} · {{ med.presentacion }}
+                        {% if med.laboratorio %}
+                        · {{ med.laboratorio }}
+                        {% endif %}
+                    </p>
+
+                    {% if med.requiere_receta %}
+                    <span class="prescription">
+                        Requiere receta
+                    </span>
+                    {% endif %}
+                </div>
+
+                {% if user.is_authenticated %}
+                <form
+                    method="post"
+                    action="{% url 'alternar_favorito' med.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="siguiente"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    <button
+                        class="fav"
+                        type="submit"
+                        title="Agregar o quitar de favoritos"
+                        aria-label="Agregar o quitar de favoritos"
+                    >
+                        {% if med.es_favorito %}★{% else %}☆{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+
+            </div>
+
+            <div class="offer-title">
+                PRECIOS POR FARMACIA
+            </div>
+
+            <div class="offers" id="ofertas-{{ med.pk }}">
+                {% for precio_web in med.precios_online %}
+                <div class="offer online-offer">
+                    <div>
+                        <strong>{{ precio_web.farmacia.nombre }}</strong>
+                        {% if precio_web.sucursal_ruta %}
+                        <small>{{ precio_web.sucursal_ruta.nombre }} · {{ precio_web.sucursal_ruta.comuna }}</small>
+                        {% endif %}
+                        <span class="stock">Precio web · stock en sucursal por confirmar</span>
+                        <small>Consultado: {{ precio_web.consultado|date:'d/m/Y' }}</small>
+                        {% if precio_web.distancia_ruta is not None %}
+                        <small>A {{ precio_web.distancia_ruta|floatformat:1 }} km de ti · sucursal registrada más cercana</small>
+                        {% endif %}
+                        {% if precio_web.consulta_antigua %}<small class="stale-price">Consulta antigua: verifica el precio en la fuente.</small>{% endif %}
+                    </div>
+                    <div class="offer-right">
+                        <b>${{ precio_web.precio }}</b>
+                        {% if precio_web.sucursal_ruta %}
+                        <a data-directions
+                           data-origin="{% if latitudUsuario is not None and longitudUsuario is not None %}{{ latitudUsuario|unlocalize }},{{ longitudUsuario|unlocalize }}{% endif %}"
+                           href="https://www.google.com/maps/dir/?api=1&amp;destination={{ precio_web.sucursal_ruta.latitud|unlocalize }},{{ precio_web.sucursal_ruta.longitud|unlocalize }}{% if latitudUsuario is not None and longitudUsuario is not None %}&amp;origin={{ latitudUsuario|unlocalize }},{{ longitudUsuario|unlocalize }}{% endif %}"
+                           target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+                        {% else %}<span class="route-muted">Ruta no configurada</span>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% for oferta in med.ofertas %}
+
+                <div class="offer" {% if forloop.counter > 3 %}hidden{% endif %}>
+
+                    <div>
+                        <strong>
+                            {{ oferta.sucursal.farmacia.nombre }}
+                        </strong>
+
+                        <small>
+                            {{ oferta.sucursal.nombre }}
+                            · {{ oferta.sucursal.comuna }}
+                        </small>
+                        {% if med.es_demo and not catalogo_simulado %}<small>Precio y stock simulados para demostración.</small>{% endif %}
+
+                        <span class="stock {% if not oferta.en_stock %}out{% endif %}">
+                            {% if oferta.en_stock %}
+                            Disponible 
+                            {% else %}
+                            No disponible 
+                            {% endif %}
+                        </span>
+
+                        {% if oferta.distancia is not None %}
+                        <small>
+                                A {{ oferta.distancia|floatformat:1 }} km de ti
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <div class="offer-right">
+                        <b>${{ oferta.precio }}</b>
+
+                        {% if oferta.sucursal.latitud and oferta.sucursal.longitud %}
+                        <a
+                            data-directions
+                            data-origin="{% if latitudUsuario is not None and longitudUsuario is not None %}{{ latitudUsuario|unlocalize }},{{ longitudUsuario|unlocalize }}{% endif %}"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination={{ oferta.sucursal.latitud|unlocalize }},{{ oferta.sucursal.longitud|unlocalize }}{% if latitudUsuario is not None and longitudUsuario is not None %}&amp;origin={{ latitudUsuario|unlocalize }},{{ longitudUsuario|unlocalize }}{% endif %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Cómo llegar ↗
+                        </a>
+                        {% else %}
+                        <span class="route-muted">
+                            Ruta no configurada
+                        </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                {% empty %}
+                {% if not med.precios_online %}
+                <p class="no-offers">
+                    No hay ofertas que coincidan con estos filtros.
+                </p>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+
+            {% if med.ofertas|length > 3 %}
+            <button type="button" class="btn-outline boton-sucursales"
+                    data-toggle-offers aria-expanded="false" aria-controls="ofertas-{{ med.pk }}">
+                Mostrar más sucursales ({{ med.ofertas|length|add:'-3' }}) ↓
+            </button>
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty">
+            <h3>No encontramos resultados</h3>
+
+            <p>
+                Prueba con otro medicamento
+                o elimina algunos filtros.
+            </p>
+
+            <a class="btn" href="{% url 'catalogo' %}">
+                Ver todos
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- GEOLOCALIZACIÓN -->
+{% load static %}
+<script src="{% static 'core/ofertas.js' %}" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const botonUbicacion = document.getElementById("buscarCercanas");
+    const mensajeUbicacion = document.getElementById("mensajeUbicacion");
+    const formFiltros = document.getElementById("formFiltros");
+
+    botonUbicacion.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+            mensajeUbicacion.textContent =
+                "Tu navegador no permite obtener la ubicación.";
+            return;
+        }
+
+        botonUbicacion.disabled = true;
+        mensajeUbicacion.textContent = "Obteniendo tu ubicación...";
+
+        navigator.geolocation.getCurrentPosition(
+            function (posicion) {
+                document.getElementById("lat").value =
+                    posicion.coords.latitude;
+
+                document.getElementById("lon").value =
+                    posicion.coords.longitude;
+
+                document.getElementById("orden").value = "distancia";
+
+                document.querySelector(
+                    'input[name="stock"]'
+                ).checked = document.getElementById("datos").value === "demo";
+                formFiltros.submit();
+            },
+            function (error) {
+                botonUbicacion.disabled = false;
+
+                if (error.code === 1) {
+                    mensajeUbicacion.textContent =
+                        "Debes permitir el acceso a tu ubicación.";
+                } else if (error.code === 2) {
+                    mensajeUbicacion.textContent =
+                        "No se pudo determinar tu ubicación.";
+                } else {
+                    mensajeUbicacion.textContent =
+                        "La búsqueda tardó demasiado. Inténtalo nuevamente.";
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
+    });
+});
+</script>
+
+{% endblock %}

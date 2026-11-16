@@ -1,0 +1,184 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- SECCIÓN PRINCIPAL -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow">
+                COMPARADOR DE MEDICAMENTOS
+            </div>
+
+            <h1>
+                Encuentra tus medicamentos.<br>
+                <em>Compara con claridad.</em>
+            </h1>
+
+            <p>
+                Consulta distintas farmacias y sucursales de Maipú desde
+                un solo lugar. Compara precios, revisa disponibilidad
+                y accede a indicaciones para llegar.
+            </p>
+
+            <form
+                class="hero-search"
+                action="{% url 'catalogo' %}"
+                method="get"
+            >
+                <input type="hidden" name="buscar" value="1">
+                <label class="sr-only" for="q">
+                    Buscar por marca o principio activo
+                </label>
+
+                <input
+                    id="q"
+                    name="q"
+                    placeholder="Marca o principio activo"
+                    required
+                >
+
+                <button type="submit">
+                    Buscar medicamento →
+                </button>
+            </form>
+
+            <div class="hero-note">
+                Prototipo académico con precios y stock simulados para comparar farmacias.
+            </div>
+        </div>
+
+        <!-- PANEL DE PASOS -->
+        <div class="hero-panel">
+
+            <div class="panel-heading">
+                <span class="panel-dot"></span>
+                COMPARA EN UN SOLO LUGAR
+            </div>
+
+            <h2>Una búsqueda. Varias alternativas.</h2>
+
+            <div class="panel-step">
+                <span>01</span>
+
+                <div>
+                    <b>Busca</b>
+                    <small>
+                        Encuentra el medicamento por su nombre.
+                    </small>
+                </div>
+            </div>
+
+            <div class="panel-step">
+                <span>02</span>
+
+                <div>
+                    <b>Compara</b>
+                    <small>
+                        Revisa precios y disponibilidad por sucursal.
+                    </small>
+                </div>
+            </div>
+
+            <div class="panel-step">
+                <span>03</span>
+
+                <div>
+                    <b>Ubica</b>
+                    <small>
+                        Abre Google Maps para consultar la ruta.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FUNCIONALIDADES DE LA PLATAFORMA -->
+<section class="container section">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">
+                NUESTRA PLATAFORMA
+            </div>
+
+            <h2>Todo lo que necesitas para comparar</h2>
+        </div>
+
+        <a class="text-link" href="{% url 'catalogo' %}">
+            Explorar medicamentos →
+        </a>
+    </div>
+
+    <div class="features">
+
+        <article class="feature">
+            <span class="feature-icon">01</span>
+
+            <h3>Precios por farmacia</h3>
+
+            <p>
+                Consulta alternativas de distintas cadenas
+                y ordena los resultados según su precio.
+            </p>
+        </article>
+
+        <article class="feature">
+            <span class="feature-icon">02</span>
+
+            <h3>Disponibilidad por sucursal</h3>
+
+            <p>
+                Revisa cada punto de venta de manera independiente,
+                sin confundir stock entre locales.
+            </p>
+        </article>
+
+        <article class="feature">
+            <span class="feature-icon">03</span>
+
+            <h3>Ubicación y rutas</h3>
+
+            <p>
+                Accede a Google Maps desde cada sucursal
+                para ver cómo llegar.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- FARMACIAS INCLUIDAS -->
+<section class="container section brands-section">
+
+    <div class="eyebrow">
+        COBERTURA INICIAL
+    </div>
+
+    <h2>Farmacias incluidas en el prototipo</h2>
+
+    <div class="brands">
+
+        {% for f in farmacias %}
+            <div>
+                {{ f.nombre }}
+            </div>
+        {% empty %}
+            <p>
+                Pronto se mostrarán las farmacias.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

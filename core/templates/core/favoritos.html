@@ -1,0 +1,81 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Favoritos{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="pagehead">
+    <div class="container">
+
+        <div class="eyebrow">
+            MI CUENTA
+        </div>
+
+        <h1>Medicamentos favoritos</h1>
+
+    </div>
+</div>
+
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="container section">
+
+    <div class="branches">
+
+        {% for med in medicamentos %}
+
+            <!-- TARJETA DE MEDICAMENTO FAVORITO -->
+            <div class="branch-card">
+
+                <h2>{{ med.nombre_con_principio_activo }}</h2>
+
+                <p>
+                    {{ med.concentracion }}
+                    · {{ med.presentacion }}
+                </p>
+
+
+                <!-- QUITAR DE FAVORITOS -->
+                <form
+                    method="post"
+                    action="{% url 'alternar_favorito' med.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="siguiente"
+                        value="{% url 'favoritos' %}"
+                    >
+
+                    <button
+                        class="btn-outline"
+                        type="submit"
+                    >
+                        Quitar de favoritos
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% empty %}
+
+            <!-- SIN MEDICAMENTOS FAVORITOS -->
+            <p>
+                Aún no tienes medicamentos favoritos.
+
+                <a href="{% url 'catalogo' %}">
+                    Explorar catálogo
+                </a>.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

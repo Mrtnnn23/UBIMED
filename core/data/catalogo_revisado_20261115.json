@@ -1,0 +1,376 @@
+[
+  {
+    "nombre": "Paracetamol",
+    "concentracion": "500 mg",
+    "presentacion": "16 comprimidos",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Paracetamol",
+    "requiere_receta": false,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/199646/large/432432.jpg?1788273803",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 1399,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "432432",
+        "fuente_url": "https://salcobrand.cl/products/paracetamol-b-500-mg-16-comprimidos?current_store_id=1&default_sku=432432",
+        "consultado": "2026-11-15T19:30:10.652816+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/199646/large/432432.jpg?1788273803",
+        "sha256_html": "e766528d9e839943fe2000161ef205ca7c85e56255228d715ebf20bcde2de656",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      },
+      {
+        "farmacia": "Farmacias Ahumada",
+        "precio": 1559,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "84574",
+        "fuente_url": "https://www.farmaciasahumada.cl/paracetamol-500-mg-x-16-comprimidos-84574.html",
+        "consultado": "2026-11-15T19:32:48.921963+00:00",
+        "imagen_fuente_url": "https://www.farmaciasahumada.cl/dw/image/v2/BJVH_PRD/on/demandware.static/-/Sites-ahumada-master-catalog/default/dw400bb62b/images/products/84574/84574.jpg?sw=1050&sh=1050&sm=fit",
+        "sha256_html": "50c0ec7b897e6a0f57c25e517e01914be2891f0281cbfff71df2b7ced57d45c8",
+        "condiciones": "Precio normal publicado, excluye promociones de tarjeta CMR/Familia Ahumada. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Ibuprofeno",
+    "concentracion": "400 mg",
+    "presentacion": "20 comprimidos",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Ibuprofeno",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/28715/large/437127.jpg?1641477867",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 2099,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "437127",
+        "fuente_url": "https://salcobrand.cl/products/ibuprofeno-b-400mg-20-comprimidos",
+        "consultado": "2026-11-15T19:30:11.559431+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/28715/large/437127.jpg?1641477867",
+        "sha256_html": "1dcfa4b8b07d7aa74b28119f3ec212e46a2931f62030cb909ca98a6a537b60fd",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Loratadina",
+    "concentracion": "10 mg",
+    "presentacion": "30 comprimidos",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Loratadina",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/28705/large/434912.jpg?1641477868",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 2599,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "434912",
+        "fuente_url": "https://salcobrand.cl/products/labchileloratadina-b-10mg-30-comprimidos",
+        "consultado": "2026-11-15T19:30:14.363870+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/28705/large/434912.jpg?1641477868",
+        "sha256_html": "0df00e5b7de45bc12287519c15ce862a59cb5c005a1487eb0ebecacfdd6af2ba",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Cetirizina",
+    "concentracion": "10 mg",
+    "presentacion": "30 comprimidos recubiertos",
+    "laboratorio": "MDC HM SpA",
+    "principio_activo": "Cetirizina",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/127687/large/587495.jpg?1732635874",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 4699,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "587495",
+        "fuente_url": "https://salcobrand.cl/products/mdc-cetirizina-b-10mg-30-comprimidos-recubiertos",
+        "consultado": "2026-11-15T19:32:01.667610+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/127687/large/587495.jpg?1732635874",
+        "sha256_html": "bba1e7598f617128b7d989bfa94dfa4809369b25af6b66bf210d450677b73608",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Omeprazol",
+    "concentracion": "20 mg",
+    "presentacion": "30 cápsulas",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Omeprazol",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/28681/large/430270.jpg?1641477872",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 3099,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "430270",
+        "fuente_url": "https://salcobrand.cl/products/omeprazol-b-20mg-30-capsulas?current_store_id=1&default_sku=430270",
+        "consultado": "2026-11-15T19:30:16.205447+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/28681/large/430270.jpg?1641477872",
+        "sha256_html": "3c96f834eaf1ea4125136ed5f16eff131676dbba441b7625b3b3d3b1a49a8d35",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Diclofenaco",
+    "concentracion": "50 mg",
+    "presentacion": "10 comprimidos",
+    "laboratorio": "OPKO",
+    "principio_activo": "Diclofenaco Sodico",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/72769/large/1763217.jpg?1652302265",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 1399,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "1763217",
+        "fuente_url": "https://salcobrand.cl/products/diclofenaco-50mg-10-comprimidos",
+        "consultado": "2026-11-15T19:30:17.100261+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/72769/large/1763217.jpg?1652302265",
+        "sha256_html": "356af375d8b3dc75a5bad4fd556e0c04c94d0d7e8cd6577771050c1ba49ce1d2",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Triox N.F. Forte",
+    "concentracion": "550 mg",
+    "presentacion": "10 comprimidos recubiertos",
+    "laboratorio": "Andrómaco Farma",
+    "principio_activo": "Naproxeno Sódico",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/71937/large/581860-1.JPG?1651625360",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 6499,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "581860",
+        "fuente_url": "https://salcobrand.cl/products/triox-n-f-forte",
+        "consultado": "2026-11-15T19:35:09.899765+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/71937/large/581860-1.JPG?1651625360",
+        "sha256_html": "36224d4688f96aa8f37e8bc4a06f68da426f6e80277828ba087d482f39fa3849",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Metformina",
+    "concentracion": "850 mg",
+    "presentacion": "30 comprimidos recubiertos",
+    "laboratorio": "Andrómaco Farma",
+    "principio_activo": "Metformina",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/98690/large/METFORMINA_850_30.jpg?1695233911",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 3899,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "36054",
+        "fuente_url": "https://salcobrand.cl/products/metformina-b-850mg-30-comprimidos-recubiertos",
+        "consultado": "2026-11-15T19:30:19.842417+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/98690/large/METFORMINA_850_30.jpg?1695233911",
+        "sha256_html": "859999f8132c68f2af0a0e99749a9d879cbb3a12e0acaa1b3c3097ec3147dfd1",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Losapres",
+    "concentracion": "50 mg",
+    "presentacion": "30 comprimidos recubiertos",
+    "laboratorio": "Pharma Investi",
+    "principio_activo": "Losartan",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/42735/large/7730698011929_1.jpg?1641477010",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 32099,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "2571192",
+        "fuente_url": "https://salcobrand.cl/products/losapres-b-losartan-50mg-30-comprimidos-recubiertos",
+        "consultado": "2026-11-15T19:30:21.877662+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/42735/large/7730698011929_1.jpg?1641477010",
+        "sha256_html": "96fff05e1ab08ad6fffee162c21756351a9d7af27bc5a6acebb76d8a1fd63606",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Hipolixan",
+    "concentracion": "20 mg",
+    "presentacion": "30 comprimidos recubiertos",
+    "laboratorio": "Pasteur",
+    "principio_activo": "Atorvastatina",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/170980/large/593614_1.jpg?1765909516",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 3399,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "593614",
+        "fuente_url": "https://salcobrand.cl/products/hipolixan-b-atorvastatina-20mg-30-comprimidos-recubiertos",
+        "consultado": "2026-11-15T19:32:02.588301+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/170980/large/593614_1.jpg?1765909516",
+        "sha256_html": "30d66686042f0a3cddb6903f6a38effbd776c6d9347e922575e4f3b7551b2c06",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Despex",
+    "concentracion": "5 mg",
+    "presentacion": "30 comprimidos recubiertos",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Desloratadina",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/27783/large/439272.jpg?1641479711",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 8699,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "439272",
+        "fuente_url": "https://salcobrand.cl/products/despex-5mg",
+        "consultado": "2026-11-15T19:30:27.059211+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/27783/large/439272.jpg?1641479711",
+        "sha256_html": "8ee4fde271d990d3692c0a68e65867624efe58c5dcbc6244671bf3a8bc7d402e",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Panadol Advance",
+    "concentracion": "500 mg",
+    "presentacion": "12 comprimidos recubiertos",
+    "laboratorio": "GlaxoSmithKline",
+    "principio_activo": "Paracetamol",
+    "requiere_receta": false,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/136987/large/579404_1.jpg?1741203396",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 3099,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "579404",
+        "fuente_url": "https://salcobrand.cl/products/panadol-advance-r-paracetamol-500mg-12-comprimidos-recubiertos",
+        "consultado": "2026-11-15T19:32:51.046254+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/136987/large/579404_1.jpg?1741203396",
+        "sha256_html": "67aa1478be8b69388906997f340057ee833ccdf1c1bc2b4e4ab60c3e0c2de6bd",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      },
+      {
+        "farmacia": "Farmacias Ahumada",
+        "precio": 3299,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "89765",
+        "fuente_url": "https://www.farmaciasahumada.cl/panadol-advance-500mg-x-12-comprimidos-89765.html",
+        "consultado": "2026-11-15T19:33:22.437237+00:00",
+        "imagen_fuente_url": "https://www.farmaciasahumada.cl/dw/image/v2/BJVH_PRD/on/demandware.static/-/Sites-ahumada-master-catalog/default/dw73af3962/images/products/89765/89765.jpg?sw=1050&sh=1050&sm=fit",
+        "sha256_html": "b140c405886116fc35e19aad10ac5d48c3898ef34c17f1a3f22afe3cc0116082",
+        "condiciones": "Precio normal publicado, excluye promociones de tarjeta CMR/Familia Ahumada. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Aspirina",
+    "concentracion": "500 mg",
+    "presentacion": "40 comprimidos",
+    "laboratorio": "Bayer",
+    "principio_activo": "Ácido Acetilsalicílico",
+    "requiere_receta": false,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/169966/large/150020.jpg?1765390680",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 4999,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "150020",
+        "fuente_url": "https://salcobrand.cl/products/aspirina-500mg-40-comprimidos?current_store_id=1&default_sku=150020",
+        "consultado": "2026-11-15T19:32:00.219714+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/169966/large/150020.jpg?1765390680",
+        "sha256_html": "31237b05ab104802ab0c02e61a74aff71242efa21d55477fdf67775078e02761",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      },
+      {
+        "farmacia": "Farmacias Ahumada",
+        "precio": 4559,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "9933",
+        "fuente_url": "https://www.farmaciasahumada.cl/aspirina-500-mg-adulto-x-40-comprimidos-9933.html",
+        "consultado": "2026-11-15T19:33:23.025982+00:00",
+        "imagen_fuente_url": "https://www.farmaciasahumada.cl/dw/image/v2/BJVH_PRD/on/demandware.static/-/Sites-ahumada-master-catalog/default/dw40151adf/images/products/9933/9933.jpg?sw=1050&sh=1050&sm=fit",
+        "sha256_html": "8ea5c3be93e9439030f619a7cecab39e9a8179d2ec57d77e23c0ea41871bd188",
+        "condiciones": "Precio normal publicado, excluye promociones de tarjeta CMR/Familia Ahumada. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Clotrimazol",
+    "concentracion": "1 %",
+    "presentacion": "20 g de crema tópica",
+    "laboratorio": "Laboratorio Chile",
+    "principio_activo": "Clotrimazol",
+    "requiere_receta": false,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/16217/large/434370.jpg?1641480291",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 5099,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "434370",
+        "fuente_url": "https://salcobrand.cl/products/labchile-clotrimazol-1-crema-topica-20g?current_store_id=1&default_sku=434370",
+        "consultado": "2026-11-15T19:30:32.986599+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/16217/large/434370.jpg?1641480291",
+        "sha256_html": "f92fe1ccec01662ed9267c0288ae1ad08dba1e4c08cb521863735f9b24c8164e",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  },
+  {
+    "nombre": "Actron",
+    "concentracion": "400 mg",
+    "presentacion": "20 cápsulas blandas",
+    "laboratorio": "Bayer",
+    "principio_activo": "Ibuprofeno",
+    "requiere_receta": true,
+    "imagen_url_original": "https://static.salcobrand.cl/spree/products/58513/large/578998-1.jpg?1641329109",
+    "offers": [
+      {
+        "farmacia": "Salcobrand",
+        "precio": 7599,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "578998",
+        "fuente_url": "https://salcobrand.cl/products/actron-r-ibuprofeno-400mg-20-capsulas-blandas?current_store_id=1&default_sku=578998",
+        "consultado": "2026-11-15T19:44:39.897744+00:00",
+        "imagen_fuente_url": "https://static.salcobrand.cl/spree/products/58513/large/578998-1.jpg?1641329109",
+        "sha256_html": "39594a5e46d17b4e1170fc7541b0927aecccb6f14390e45a976df28c07a73c84",
+        "condiciones": "Precio normal publicado; puede haber descuentos online o por convenio. No incluye despacho. Stock local no verificado."
+      },
+      {
+        "farmacia": "Farmacias Ahumada",
+        "precio": 7859,
+        "tipo_precio": "normal_publicado",
+        "sku_fuente": "89764",
+        "fuente_url": "https://www.farmaciasahumada.cl/actron-400mg-x-20-capsulas-blandas-89764.html",
+        "consultado": "2026-11-15T19:44:40.623607+00:00",
+        "imagen_fuente_url": "https://www.farmaciasahumada.cl/dw/image/v2/BJVH_PRD/on/demandware.static/-/Sites-ahumada-master-catalog/default/dwe7e91136/images/products/89764/89764.jpg?sw=1050&sh=1050&sm=fit",
+        "sha256_html": "d5524f4689821554e6b1172ce6a63dea9beaa80f5b21eb1ad6af1093c16693fc",
+        "condiciones": "Precio normal publicado, excluye promociones de tarjeta CMR/Familia Ahumada. No incluye despacho. Stock local no verificado."
+      }
+    ]
+  }
+]

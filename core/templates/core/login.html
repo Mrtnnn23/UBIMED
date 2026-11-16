@@ -1,0 +1,93 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Ingresar{% endblock %}
+
+{% block content %}
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="container section">
+
+    <!-- FORMULARIO DE INICIO DE SESIÓN -->
+    <div class="auth">
+
+        <div class="eyebrow">
+            MI CUENTA
+        </div>
+
+        <h1>Iniciar sesión</h1>
+
+        <p>
+            Accede a tus medicamentos favoritos.
+        </p>
+
+
+        <!-- MENSAJE DE ERROR -->
+        {% if form.errors %}
+
+            <div class="demo-warning">
+                Correo, usuario o contraseña incorrectos.
+            </div>
+
+        {% endif %}
+
+
+        <!-- FORMULARIO -->
+        <form method="post">
+
+            {% csrf_token %}
+
+            <!-- USUARIO -->
+            <label for="id_username">
+                Correo electrónico o usuario
+            </label>
+
+            <input
+                type="text"
+                id="id_username"
+                name="username"
+                required
+                autofocus
+                autocomplete="username"
+            >
+
+
+            <!-- CONTRASEÑA -->
+            <label for="id_password">
+                Contraseña
+            </label>
+
+            <input
+                type="password"
+                id="id_password"
+                name="password"
+                required
+                autocomplete="current-password"
+            >
+
+
+            <!-- BOTÓN DE INGRESO -->
+            <button
+                class="btn"
+                type="submit"
+            >
+                Ingresar
+            </button>
+
+        </form>
+
+
+        <!-- ENLACE PARA CREAR CUENTA -->
+        <p class="disclaimer">
+            ¿Todavía no tienes una cuenta?
+
+            <a href="{% url 'registro' %}">
+                Crear cuenta
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

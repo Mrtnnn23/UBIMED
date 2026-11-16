@@ -1,0 +1,117 @@
+# UBIMED
+
+Aplicación académica de Proyecto Integrado para comparar medicamentos entre
+farmacias y sucursales. Equipo: Martín, Juan y Luis.
+
+**Sitio publicado:** https://ubimed.vercel.app
+
+El catálogo contiene precios y stock simulados, identificados como tales.
+No acredita disponibilidad ni precios reales de las farmacias.
+
+## Funcionalidades
+
+- Búsqueda por nombre, marca o principio activo.
+- Comparación por precio, farmacia, stock y cercanía.
+- Rutas individuales a Google Maps y punto de partida manual opcional.
+- Registro, ingreso por correo o usuario y favoritos por cuenta.
+- Administración de medicamentos y disponibilidades según permisos.
+- Imágenes en Supabase Storage privado mediante enlaces firmados temporales.
+
+## Tecnologías y estructura
+
+Python 3.13, Django 5.2, PostgreSQL y Storage de Supabase, y Vercel.
+`core/` contiene modelos, vistas, formularios, plantillas, estáticos y pruebas.
+`config/` separa configuración base, Supabase, demostración, pruebas y producción.
+Esta es la copia preparada para publicación: `manage.py` y WSGI usan
+`config.settings_vercel` por defecto. Para ejecutar localmente, elegir
+explícitamente una de las configuraciones indicadas abajo.
+
+## Instalación en Windows
+
+Desde la carpeta que contiene `manage.py`:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## Demostración local sin credenciales
+
+Esta configuración crea una base SQLite independiente con datos ficticios.
+No utiliza ni modifica la base compartida del equipo ni sus imágenes en nube.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate --settings=config.settings_demo
+.\.venv\Scripts\python.exe manage.py cargar_demo --settings=config.settings_demo
+.\.venv\Scripts\python.exe manage.py createsuperuser --settings=config.settings_demo
+.\.venv\Scripts\python.exe manage.py runserver --settings=config.settings_demo
+```
+
+Abrir http://127.0.0.1:8000/ y conservar la terminal abierta.
+Los datos de esta demostración no equivalen al catálogo de la versión publicada.
+
+## Configuración privada de Supabase
+
+Para trabajar con la base del equipo, obtener las credenciales por un canal
+privado. Nunca subirlas al repositorio. La configuración local admite
+`.env.supabase` para PostgreSQL, `.env.storage` para imágenes y `.env` para
+la configuración general. También admite variables de entorno directamente.
+
+| Variable | Uso |
+| --- | --- |
+| `SECRET_KEY` | Clave secreta de Django; exclusiva y segura en producción. |
+| `SUPABASE_DB_HOST` | Host de PostgreSQL del proyecto. |
+| `SUPABASE_DB_USER` | Usuario de conexión. |
+| `SUPABASE_DB_PASSWORD` | Contraseña de PostgreSQL. |
+| `SUPABASE_DB_PORT` | Puerto proporcionado por Supabase. |
+| `SUPABASE_DB_NAME` | Nombre de base; por defecto `postgres`. |
+| `SUPABASE_URL` | URL del proyecto Supabase. |
+| `SUPABASE_STORAGE_KEY` | Clave privada del backend para Storage. |
+| `SUPABASE_STORAGE_BUCKET` | Bucket de imágenes; por defecto `medicamentos`. |
+
+La conexión PostgreSQL exige TLS y usa el esquema privado `ubimed`.
+Para desarrollo local, configurar también `DEBUG=True` y
+`ALLOWED_HOSTS=127.0.0.1,localhost`, y ejecutar:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py runserver --settings=config.settings_supabase
+```
+
+**La base del equipo ya está migrada.** No volver a importar datos, no ejecutar
+`cargar_demo` ni `flush` con la configuración Supabase. Las operaciones desde
+esta versión afectan a los datos compartidos, incluida la web publicada.
+
+## Publicación en Vercel
+
+Se utiliza `config.settings_vercel` con `DEBUG=False`, cookies seguras y HTTPS.
+Las variables privadas anteriores se configuran en el proyecto de Vercel;
+`DJANGO_SETTINGS_MODULE` debe ser `config.settings_vercel`. Los dominios se
+obtienen de `VERCEL_URL` y `VERCEL_PROJECT_PRODUCTION_URL`; `ALLOWED_HOSTS`
+permite agregar dominios adicionales separados por comas.
+
+Vercel detecta Django y ejecuta `collectstatic` automáticamente.
+El despliegue no importa datos ni ejecuta migraciones automáticamente.
+Las imágenes persisten en Storage, fuera del sistema de archivos de Vercel.
+
+## Pruebas y limitaciones
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test core.tests --settings=config.settings_tests
+```
+
+Las pruebas usan SQLite temporal en memoria y almacenamiento de imágenes
+simulado; no modifican MariaDB ni Supabase. La comprobación pública del sitio
+y la descarga de imágenes reales se realizaron por separado al publicar.
+
+CP-005 conserva un fallo esperado: el diseño anterior pedía cinco cadenas en
+un mapa conjunto; esta versión abre rutas individuales. No debe registrarse
+como un caso aprobado. La precisión de ubicación depende del navegador y del
+dispositivo; el punto manual modifica la ruta, pero no las distancias calculadas.
+No se implementó recuperación de contraseña ni verificación de correo.
+Storage guarda objetos no estructurados; no equivale a una base documental NoSQL.
+
+## Archivos excluidos
+
+Los `.env`, `.venv`, `.vercel`, bases locales, respaldos y estáticos generados
+quedan fuera de Git. El repositorio contiene código e instrucciones, sin datos
+privados de usuarios ni credenciales reales.

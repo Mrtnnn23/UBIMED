@@ -1,0 +1,18 @@
+{% load static %}
+<div class="route-origin field">
+    <label for="puntoPartidaMaps">Punto de partida para Google Maps (opcional)</label>
+    <input
+        id="puntoPartidaMaps"
+        type="text"
+        maxlength="250"
+        placeholder="Escribe tu dirección, comuna y ciudad"
+        aria-describedby="ayudaPuntoPartida"
+        autocomplete="off"
+    >
+    <p id="ayudaPuntoPartida">
+        Si la ubicación automática no coincide con donde estás, escribe una dirección
+        antes de pulsar «Cómo llegar». Se usará para la ruta; las distancias del catálogo
+        siguen usando la ubicación del navegador, que puede ser aproximada.
+    </p>
+</div>
+<script src="{% static 'core/rutas.js' %}" defer></script>

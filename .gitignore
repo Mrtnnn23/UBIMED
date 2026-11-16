@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sql
+.vercel/
+media/
+respaldos/
+staticfiles/
+.vercel
+.env*
+*.zip
+datos_django*.json
