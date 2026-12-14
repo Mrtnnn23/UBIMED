@@ -148,8 +148,10 @@ La integración preparada utiliza MongoDB Atlas para recibir y revisar reportes
 del catálogo. Requiere configurar `MONGODB_URI` y `MONGODB_DB_NAME` de forma
 privada; PostgreSQL conserva los datos relacionales. Consultar
 [configuración, estado y comprobación pendiente](docs/MONGODB_REPORTES.md).
-Se comprobó escritura, lectura y actualización en Atlas desde Django local con
-un reporte sintético. Falta habilitar la red de Vercel y comprobar el despliegue.
+Se comprobó el envío de un reporte sintético desde la página publicada en Vercel
+y su persistencia en Atlas. La lectura y revisión se verificaron en el panel
+administrador local contra la misma base en la nube. El panel publicado bloquea
+el acceso de usuarios sin permisos. Se conservaron capturas de la comprobación.
 
 ## Archivos excluidos de la publicación
 

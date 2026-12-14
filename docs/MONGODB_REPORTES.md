@@ -7,8 +7,19 @@ Atlas reales el 13 de diciembre de 2026. Se envió un reporte sintético desde e
 navegador, se consultó en la sección administradora, se marcó como revisado y se
 verificó la persistencia tras recargar y mediante una nueva consulta a Atlas.
 Las capturas y el registro de comprobación se conservan con los entregables.
-Falta habilitar el acceso de red de Vercel y verificar la versión publicada.
-Las pruebas automáticas con MongoDB simulado se realizaron por separado.
+También se comprobó el envío desde `https://ubimed.vercel.app`: el documento
+llegó a Atlas y el panel publicado rechazó el acceso de una cuenta sin permisos
+con HTTP 403. La lectura y revisión del reporte publicado se comprobaron con la
+cuenta administradora en Django local, utilizando la misma colección de Atlas.
+El usuario de MongoDB tiene `readWrite` únicamente sobre `ubimed` y está limitado
+al clúster UBIMED. La URI está en variables privadas de Vercel y archivos `.env`
+locales excluidos de Git. Las pruebas automáticas con MongoDB simulado se
+realizaron por separado.
+
+Para permitir el acceso desde Vercel Hobby, el propietario autorizó una entrada
+de red `0.0.0.0/0`. No elimina la autenticación ni TLS; permite intentar la conexión
+desde cualquier IP. Un despliegue con IP de salida fija permitiría restringir la
+lista a las direcciones de sus servidores.
 
 ## Distribución de los datos
 
@@ -46,7 +57,7 @@ La colección `reportes` se crea con el primer envío. Instalar los requisitos d
 Python y reiniciar la aplicación tras configurar las variables. No se necesitan
 migraciones SQL para los reportes.
 
-## Comprobación real pendiente
+## Procedimiento para repetir la comprobación real
 
 1. Iniciar sesión en UBIMED y elegir «Reportar un problema con este medicamento».
 2. Enviar una descripción de prueba claramente identificada, sin datos personales.
