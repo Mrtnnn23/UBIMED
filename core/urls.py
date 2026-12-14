@@ -3,10 +3,14 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 
 from . import views
+from . import views_reportes
 
 
 # RUTAS DE UBIMED
 urlpatterns = [
+    path("medicamentos/<int:pk>/reportar/", views_reportes.reportar_problema, name="reportar_problema"),
+    path("reportes/", views_reportes.panel_reportes, name="panel_reportes"),
+    path("reportes/<uuid:identificador>/revisar/", views_reportes.revisar_reporte, name="revisar_reporte"),
     path("direcciones/", views.geocodificar_direccion, name="geocodificar_direccion"),
 
     # PÁGINA DE INICIO

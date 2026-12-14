@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %}Reportar un problema{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="auth reporte-form">
+    <div class="eyebrow">AYÚDANOS A MEJORAR</div>
+    <h1>Reportar un problema</h1>
+    <p><strong>{{ medicamento.nombre }}</strong> · {{ medicamento.concentracion }} · {{ medicamento.presentacion }}</p>
+    <p class="disclaimer">Describe solo el problema del catálogo. No incluyas nombres, correos ni información de salud. El reporte se almacenará en nuestro servicio en la nube para su revisión.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if formulario.non_field_errors %}<div class="demo-warning" role="alert">{{ formulario.non_field_errors }}</div>{% endif %}
+      {% for campo in formulario %}
+      <div class="reporte-campo">
+        {{ campo.label_tag }}{{ campo }}
+        {% if campo.errors %}<div role="alert">{{ campo.errors }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <button class="btn" type="submit">Enviar reporte</button>
+      <a class="btn-outline" href="{% url 'catalogo' %}">Volver al catálogo</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

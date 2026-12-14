@@ -77,3 +77,5 @@ LOGOUT_REDIRECT_URL = "inicio"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 CATALOGO_SIMULADO = True
+MONGODB_URI = os.getenv("MONGODB_URI", "")
+MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "ubimed")

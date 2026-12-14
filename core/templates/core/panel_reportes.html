@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block title %}Revisión de reportes{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="eyebrow">ADMINISTRACIÓN</div>
+  <h1>Revisión de reportes</h1>
+  <p>Últimos 100 reportes recibidos. Marcar un reporte como revisado registra su revisión; los datos del catálogo se corrigen por separado.</p>
+  {% if error_conexion %}
+  <p class="demo-warning" role="alert">No pudimos consultar los reportes. Inténtalo más tarde.</p>
+  {% else %}
+  <div class="catalog">
+    {% for reporte in reportes %}
+    <article class="medicine reporte-documento">
+      <div class="eyebrow">{{ reporte.tipo }} · {{ reporte.estado }}</div>
+      <h2>{{ reporte.medicamento.nombre }}</h2>
+      <p>{{ reporte.medicamento.concentracion }} · {{ reporte.medicamento.presentacion }}</p>
+      {% if reporte.sucursal %}<p>{{ reporte.sucursal.cadena }} · {{ reporte.sucursal.nombre }} · {{ reporte.sucursal.comuna }}</p>{% endif %}
+      <p class="reporte-descripcion">{{ reporte.descripcion }}</p>
+      <p class="disclaimer">Recibido: {{ reporte.creado_en|date:"d/m/Y H:i" }} · Código: {{ reporte.id_reporte }}</p>
+      {% if reporte.revisado_en %}<p class="disclaimer">Revisado: {{ reporte.revisado_en|date:"d/m/Y H:i" }}</p>{% endif %}
+      {% if reporte.estado == 'pendiente' %}
+      <form method="post" action="{% url 'revisar_reporte' reporte.id_reporte %}">
+        {% csrf_token %}<button class="btn" type="submit">Marcar como revisado</button>
+      </form>
+      {% endif %}
+    </article>
+    {% empty %}<p>No hay reportes registrados.</p>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

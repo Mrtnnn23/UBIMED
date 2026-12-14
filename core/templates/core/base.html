@@ -93,6 +93,9 @@
 
                 <!-- USUARIO CON SESIÓN INICIADA -->
                 {% if user.is_authenticated %}
+                    {% if user.is_staff %}
+                    <a href="{% url 'panel_reportes' %}">Reportes</a>
+                    {% endif %}
 
                     <a href="{% url 'favoritos' %}">
                         Mis favoritos

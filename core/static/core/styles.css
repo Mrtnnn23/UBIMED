@@ -526,7 +526,9 @@ footer {
 
 .field input,
 .field select,
-.auth input {
+.auth input,
+.reporte-form select,
+.reporte-form textarea {
     width: 100%;
     padding: 13px;
     border: 1px solid #cfdee4;
@@ -535,6 +537,11 @@ footer {
     color: var(--ink);
     font: inherit;
 }
+
+.reporte-campo { margin: 20px 0; }
+.reporte-form textarea { resize: vertical; }
+.reporte-form { max-width: 680px; }
+.reporte-descripcion { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .check {
     display: flex;

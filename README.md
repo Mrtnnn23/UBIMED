@@ -142,7 +142,16 @@ requiere contratar o alojar un geocodificador propio.
 No se implementó recuperación de contraseña ni verificación de correo.
 Storage guarda objetos no estructurados; no equivale a una base documental NoSQL.
 
-## Archivos excluidos
+## Reportes de problemas: integración documental
+
+La integración preparada utiliza MongoDB Atlas para recibir y revisar reportes
+del catálogo. Requiere configurar `MONGODB_URI` y `MONGODB_DB_NAME` de forma
+privada; PostgreSQL conserva los datos relacionales. Consultar
+[configuración, estado y comprobación pendiente](docs/MONGODB_REPORTES.md).
+Se comprobó escritura, lectura y actualización en Atlas desde Django local con
+un reporte sintético. Falta habilitar la red de Vercel y comprobar el despliegue.
+
+## Archivos excluidos de la publicación
 
 Los `.env`, `.venv`, `.vercel`, bases locales, respaldos y estáticos generados
 quedan fuera de Git. El repositorio contiene código e instrucciones, sin datos
