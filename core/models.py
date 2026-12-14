@@ -1,6 +1,6 @@
 
 from django.conf import settings
-from django.db import models
+from django.db import models, router, transaction
 from django.core.validators import MinValueValidator
 from django.utils import timezone
 from datetime import timedelta
@@ -143,6 +143,29 @@ class Disponibilidad(models.Model):
     actualizado = models.DateTimeField(
         auto_now=True
     )
+
+    def save(self, *args, **kwargs):
+        """Comparte el precio por producto y cadena; conserva el stock por sucursal."""
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and not {"precio", "medicamento", "medicamento_id", "sucursal", "sucursal_id"}.intersection(update_fields):
+            return super().save(*args, **kwargs)
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        with transaction.atomic(using=using):
+            farmacia_id = Sucursal.objects.using(using).values_list("farmacia_id", flat=True).get(pk=self.sucursal_id)
+            # Serializa las ediciones de precios de una misma cadena en PostgreSQL.
+            Farmacia.objects.using(using).select_for_update().get(pk=farmacia_id)
+            otras = type(self).objects.using(using).filter(
+                medicamento_id=self.medicamento_id,
+                sucursal__farmacia_id=farmacia_id,
+            ).exclude(pk=self.pk)
+            if self._state.adding:
+                # Una sucursal nueva hereda el precio que ya usa su cadena.
+                precio_existente = otras.order_by("pk").values_list("precio", flat=True).first()
+                if precio_existente is not None:
+                    self.precio = precio_existente
+            result = super().save(*args, **kwargs)
+            otras.exclude(precio=self.precio).update(precio=self.precio, actualizado=timezone.now())
+            return result
 
     class Meta:
         constraints = [

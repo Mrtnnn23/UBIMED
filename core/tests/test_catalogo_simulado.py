@@ -23,7 +23,7 @@ class CatalogoSimuladoTests(TestCase):
         self.assertNotContains(response, 'stock en sucursal por confirmar')
         self.assertNotContains(response, '$99999')
         offers = response.context['medicamentos'][0].ofertas
-        self.assertEqual([o.precio for o in offers], [1000, 2000])
+        self.assertEqual([o.precio for o in offers], [2000, 2000])
         self.assertEqual(OfertaOnline.objects.count(), 1)
 
     def test_nearest_branches_can_repeat_chain_ahead_of_another_chain(self):

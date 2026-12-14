@@ -8,6 +8,13 @@ farmacias y sucursales. Equipo: Martín, Juan y Luis.
 El catálogo contiene precios y stock simulados, identificados como tales.
 No acredita disponibilidad ni precios reales de las farmacias.
 
+El precio simulado es único para cada producto y cadena: todas las sucursales
+de la misma cadena comparten ese precio. Se compara el mismo producto,
+laboratorio, concentración y presentación; otros productos y otras cadenas
+pueden tener precios diferentes. El stock permanece independiente por sucursal.
+Al editar un precio en administración se actualiza ese producto en toda su
+cadena. Una sucursal nueva hereda el precio que ya tiene su cadena.
+
 ## Funcionalidades
 
 - Búsqueda por nombre, marca o principio activo.
@@ -94,6 +101,22 @@ El despliegue no importa datos ni ejecuta migraciones automáticamente.
 Las imágenes persisten en Storage, fuera del sistema de archivos de Vercel.
 
 ## Pruebas y limitaciones
+
+### Revisión de precios anteriores
+
+Para revisar datos previos que todavía tengan precios distintos dentro de una
+cadena, el comando siguiente solo informa los cambios y no escribe en la base:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py unificar_precios_cadena --settings=config.settings_supabase
+```
+
+Para aplicar la normalización de los datos simulados, se exige un archivo de
+respaldo nuevo mediante `--aplicar --respaldo ruta_al_respaldo.json`. Se conserva
+el precio más frecuente de cada producto/cadena y, si hay empate, el menor
+precio existente. No se consultan ni se inventan precios reales. El comando no
+modifica stock, imágenes, medicamentos ni sucursales. Guardar el respaldo fuera
+del repositorio. No ejecutar una nueva importación de datos para esta tarea.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test core.tests --settings=config.settings_tests
