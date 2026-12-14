@@ -19,7 +19,9 @@ cadena. Una sucursal nueva hereda el precio que ya tiene su cadena.
 
 - Búsqueda por nombre, marca o principio activo.
 - Comparación por precio, farmacia, stock y cercanía.
-- Rutas individuales a Google Maps y punto de partida manual opcional.
+- Rutas individuales a Google Maps y búsqueda desde el dispositivo o una dirección
+  escrita. Al buscar y elegir una coincidencia se actualizan las distancias, el
+  orden por cercanía y el origen de la ruta. Distancias en línea recta.
 - Registro, ingreso por correo o usuario y favoritos por cuenta.
 - Administración de medicamentos y disponibilidades según permisos.
 - Imágenes en Supabase Storage privado mediante enlaces firmados temporales.
@@ -129,7 +131,14 @@ y la descarga de imágenes reales se realizaron por separado al publicar.
 CP-005 conserva un fallo esperado: el diseño anterior pedía cinco cadenas en
 un mapa conjunto; esta versión abre rutas individuales. No debe registrarse
 como un caso aprobado. La precisión de ubicación depende del navegador y del
-dispositivo; el punto manual modifica la ruta, pero no las distancias calculadas.
+dispositivo. Las direcciones escritas se consultan en Photon/OpenStreetMap solo
+al pulsar «Buscar dirección» o Enter. El usuario elige la coincidencia correcta;
+si no se localiza el número, se indica que la ubicación es aproximada. El servicio
+externo puede no encontrar una dirección o no estar disponible. Las búsquedas no
+se guardan en la base de datos; se utiliza caché temporal para evitar consultas
+repetidas y se muestra el proveedor antes de buscar. El servicio público de
+Photon se utiliza para búsquedas ocasionales del prototipo; un uso intensivo
+requiere contratar o alojar un geocodificador propio.
 No se implementó recuperación de contraseña ni verificación de correo.
 Storage guarda objetos no estructurados; no equivale a una base documental NoSQL.
 

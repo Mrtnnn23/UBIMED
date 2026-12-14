@@ -28,6 +28,7 @@
 
     <!-- FILTROS -->
     <form class="filters" method="get" id="formFiltros">
+        <input type="hidden" id="origenManual" name="origen" value="{{ origen_manual }}">
         {% if catalogo_simulado %}
         <input type="hidden" id="datos" name="datos" value="demo">
         {% else %}
@@ -134,6 +135,9 @@
         <p id="mensajeUbicacion" role="status"></p>
         <p class="disclaimer">Usa tu ubicación para ordenar las sucursales por cercanía,
             aunque sean de la misma cadena.{% if not catalogo_simulado %} Su stock debe confirmarse.{% endif %}</p>
+        {% if latitudUsuario is not None and longitudUsuario is not None %}
+        <p id="ubicacionActiva" class="disclaimer">{% if origen_manual %}Distancias desde: {{ origen_manual }}.{% else %}Distancias desde la ubicación del dispositivo.{% endif %} Los kilómetros se calculan en línea recta, no por las calles.</p>
+        {% endif %}
     </div>
 
     <!-- RESULTADOS -->
@@ -268,7 +272,7 @@
 
                         {% if oferta.distancia is not None %}
                         <small>
-                                A {{ oferta.distancia|floatformat:1 }} km de ti
+                                A {{ oferta.distancia|floatformat:1 }} km {% if origen_manual %}del punto elegido{% else %}de ti{% endif %}
                         </small>
                         {% endif %}
                     </div>
@@ -355,6 +359,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navigator.geolocation.getCurrentPosition(
             function (posicion) {
+                document.getElementById("origenManual").value = "";
+                document.getElementById("puntoPartidaMaps").value = "";
                 document.getElementById("lat").value =
                     posicion.coords.latitude;
 

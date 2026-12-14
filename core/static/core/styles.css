@@ -1023,6 +1023,14 @@ footer {
     margin: 8px 0 0;
 }
 
+.route-origin #buscarDireccion { margin-top: 12px; }
+.address-results { list-style: none; padding: 0; margin: 12px 0 0; }
+.address-results li + li { margin-top: 8px; }
+.address-choice { width: 100%; padding: 12px; border: 1px solid #b9d5d2; border-radius: 6px; color: #153d43; background: #f6fbfa; text-align: left; font: inherit; cursor: pointer; }
+.address-choice:hover { background: #e9f4f2; }
+.address-choice:focus-visible { outline: 2px solid #087e83; outline-offset: 2px; }
+.route-origin .geocoding-credit { font-size: 12px; }
+
 .online-offer small { max-width: 330px; line-height: 1.5; }
 .online-offer .offer-right { min-width: 120px; }
 .stale-price { color: #9b541b; font-weight: 700; }

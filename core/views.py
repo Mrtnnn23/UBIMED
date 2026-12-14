@@ -8,10 +8,15 @@ from django.contrib.auth import login, get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Q, Prefetch
 from django.conf import settings
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_GET
+from django.http import JsonResponse
+from django.core.cache import cache
+from django.views.decorators.cache import never_cache
+import hashlib
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from .forms import RegistroForm
+from .geocoding import buscar_direccion, GeocodingUnavailable
 
 from .models import Medicamento, Farmacia, Sucursal, Disponibilidad, Favorito, OfertaOnline
 
@@ -54,6 +59,21 @@ def inicio(request):
     )
 
 
+@never_cache
+@require_GET
+def geocodificar_direccion(request):
+    query = " ".join(request.GET.get("q", "").split())
+    if not 5 <= len(query) <= 250:
+        return JsonResponse({"error": "Escribe una dirección con su comuna y ciudad (5 a 250 caracteres)."}, status=400)
+    key = "busqueda_direccion:" + hashlib.sha256(request.META.get("REMOTE_ADDR", "").encode()).hexdigest()
+    if not cache.add(key, True, 2):
+        return JsonResponse({"error": "Espera unos segundos antes de volver a buscar."}, status=429)
+    try:
+        return JsonResponse({"resultados": buscar_direccion(query)})
+    except GeocodingUnavailable:
+        return JsonResponse({"error": "El buscador de direcciones no está disponible. Inténtalo de nuevo o usa la ubicación del dispositivo."}, status=503)
+
+
 # ==================================================
 # CATÁLOGO DE MEDICAMENTOS
 # ==================================================
@@ -94,6 +114,7 @@ def catalogo(request):
         latitudUsuario is not None
         and longitudUsuario is not None
     )
+    origen_manual = request.GET.get("origen", "").strip()[:250] if ubicacionDisponible else ""
 
     ofertas = Disponibilidad.objects.select_related(
         "sucursal",
@@ -236,6 +257,8 @@ def catalogo(request):
             "catalogo_simulado": simulado,
             "latitudUsuario": latitudUsuario,
             "longitudUsuario": longitudUsuario,
+            "origen_manual": origen_manual,
+            "busqueda_direccion": True,
         },
     )
 

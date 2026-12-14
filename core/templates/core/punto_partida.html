@@ -1,6 +1,6 @@
 {% load static %}
 <div class="route-origin field">
-    <label for="puntoPartidaMaps">Punto de partida para Google Maps (opcional)</label>
+    <label for="puntoPartidaMaps">{% if busqueda_direccion %}Buscar farmacias desde una dirección{% else %}Punto de partida para Google Maps (opcional){% endif %}</label>
     <input
         id="puntoPartidaMaps"
         type="text"
@@ -8,11 +8,20 @@
         placeholder="Escribe tu dirección, comuna y ciudad"
         aria-describedby="ayudaPuntoPartida"
         autocomplete="off"
+        value="{{ origen_manual }}"
     >
+    {% if busqueda_direccion %}
+    <button type="button" class="btn" id="buscarDireccion" data-url="{% url 'geocodificar_direccion' %}">Buscar dirección</button>
+    <p id="estadoDireccion" role="status" aria-live="polite"></p>
+    <ul id="resultadosDireccion" class="address-results" aria-label="Direcciones encontradas" hidden></ul>
+    <p id="ayudaPuntoPartida">Escribe calle, número, comuna y ciudad. Pulsa «Buscar dirección» y elige una coincidencia para actualizar las distancias y ordenar las sucursales por cercanía. La dirección elegida también se usará en Google Maps. Las distancias son en línea recta y la ubicación puede ser aproximada.</p>
+    <p class="geocoding-credit">Al buscar, la dirección se envía a <a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">Photon</a>. Datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+    {% else %}
     <p id="ayudaPuntoPartida">
         Si la ubicación automática no coincide con donde estás, escribe una dirección
         antes de pulsar «Cómo llegar». Se usará para la ruta; las distancias del catálogo
         siguen usando la ubicación del navegador, que puede ser aproximada.
     </p>
+    {% endif %}
 </div>
 <script src="{% static 'core/rutas.js' %}" defer></script>

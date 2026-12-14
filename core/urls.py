@@ -7,6 +7,7 @@ from . import views
 
 # RUTAS DE UBIMED
 urlpatterns = [
+    path("direcciones/", views.geocodificar_direccion, name="geocodificar_direccion"),
 
     # PÁGINA DE INICIO
     path(
